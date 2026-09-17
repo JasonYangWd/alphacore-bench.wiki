@@ -36,15 +36,22 @@ no payment required.
    parts are free and don't count against either budget. Each edge shows a live "x/4 pins" readout (with
    an ADC count alongside it once any ADC part is attached), plus an I2C count if any I2C parts are
    attached.
-3. Want to combine several parts into one module? Click **+ Build module** to open the editor, add parts
-   until the pin bar fills up, name it, and save it back to the toolbox as a single draggable spec.
+3. Want to combine several parts into one module? Click **+ Build module** to open the editor (it opens as
+   a popup — close it with its **×**, a click outside it, or Escape), add parts until the pin bar fills up,
+   name it, and save it back to the toolbox as a single draggable spec.
 4. Click the **×** in an edge's corner to detach everything attached to that edge. This also removes every
    line in the code editor that references those parts' bindings (their `Init()` calls and any other calls
    on them), not just the setup lines.
 5. Edit the `setup()`/`loop()` code in the **Notebook** panel, then hit **Run** to simulate it live. A
    part's binding name in the code (e.g. `AlphaLED`, or `AlphaLED_Top` if there's more than one on the
-   board) is shown on the part itself and can be renamed by clicking it.
-6. Everything runs locally in your browser — no install, no account, no data leaves your machine (custom
+   board) is shown on the part itself and can be renamed by clicking it — every use of the old name in the
+   code updates to match. A name that's invalid or already taken by another part on the board is rejected
+   (the field flashes red) rather than silently failing.
+6. The right-hand sidebar in the Notebook lists every attached part's calls in one column. Drag an entry
+   into the code editor to drop it at that exact spot, or click one to insert it at your last cursor
+   position — handy once you've got several parts attached and don't want to type full call signatures by
+   hand.
+7. Everything runs locally in your browser — no install, no account, no data leaves your machine (custom
    modules you build are saved to your browser's local storage so they're still there next time you visit
    on the same device/browser).
 
