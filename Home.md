@@ -29,10 +29,34 @@ no payment required.
 ## How to use AlphaCore Bench
 
 1. Open https://jasonyangwd.github.io/alphacore-bench/ in any modern browser (desktop or mobile).
-2. Drag a module (LED, Button, Servo, etc.) from the **Toolbox** onto one of the board's edges.
+2. Drag a part from the **Toolbox** onto one of the board's 6 edges. Each edge is a 7-pin connector: 4
+   generic GPIO pins plus a shared I2C bus. Parts can share an edge as long as their combined GPIO cost
+   fits in that edge's 4 pins — I2C parts are free and don't count against the budget. Each edge shows a
+   live "x/4 pins" readout, plus an I2C count if any I2C parts are attached.
 3. Want to combine several parts into one module? Click **+ Build module** to open the editor, add parts
-   until the pin bar fills up, name it, and save it back to the toolbox.
-4. Edit the `setup()`/`loop()` code in the **Notebook** panel, then hit **Run** to simulate it live.
-5. Everything runs locally in your browser — no install, no account, no data leaves your machine (custom
+   until the pin bar fills up, name it, and save it back to the toolbox as a single draggable spec.
+4. Click the **×** in an edge's corner to detach everything attached to that edge. This also removes every
+   line in the code editor that references those parts' bindings (their `Init()` calls and any other calls
+   on them), not just the setup lines.
+5. Edit the `setup()`/`loop()` code in the **Notebook** panel, then hit **Run** to simulate it live. A
+   part's binding name in the code (e.g. `AlphaLED`, or `AlphaLED_Top` if there's more than one on the
+   board) is shown on the part itself and can be renamed by clicking it.
+6. Everything runs locally in your browser — no install, no account, no data leaves your machine (custom
    modules you build are saved to your browser's local storage so they're still there next time you visit
    on the same device/browser).
+
+## Parts in the toolbox
+
+| Part | What it is | Pin cost |
+|------|-----------|----------|
+| AlphaLED | LED | 1 GPIO (DO) |
+| AlphaButton | Momentary button | 1 GPIO (DI) |
+| AlphaBuzzer | Piezo buzzer | 1 GPIO (DO) |
+| AlphaDial | Potentiometer | 1 GPIO (ADC) |
+| AlphaServo | Servo motor | 1 GPIO (PWM) |
+| AlphaLight | Photodiode / LDR light sensor | 1 GPIO (ADC) |
+| AlphaMotor | DC motor with speed feedback | 2 GPIO (PWM + ADC) |
+| AlphaJoystick | 2-axis joystick | 2 GPIO (ADC ×2) |
+| AlphaMotion | PIR-style motion sensor — click it to simulate someone passing by | 1 GPIO (DI) |
+| AlphaRelay | Relay (click-flash when toggled) | 1 GPIO (DO) |
+| AlphaDisplay | LCD/OLED text display | I2C bus (no GPIO pins) |
