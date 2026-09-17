@@ -1,8 +1,9 @@
 # AlphaCore Bench & the RECODE Trilogy
 
-**AlphaCore Bench** is a browser-based simulator for the AlphaCore hexagonal teaching board that appears
-throughout the RECODE trilogy — drag modules onto its edges, build composite modules in the editor, write
-`setup()`/`loop()` code, and watch it run.
+**AlphaCore Bench** (currently **v1.0.0**, shown next to the title on the page) is a browser-based
+simulator for the AlphaCore hexagonal teaching board that appears throughout the RECODE trilogy — drag
+modules onto its edges, build composite modules in the editor, write `setup()`/`loop()` code, and watch it
+run.
 
 ▶️ **[Try AlphaCore Bench](https://jasonyangwd.github.io/alphacore-bench/)** — runs entirely in your browser, nothing to install.
 
