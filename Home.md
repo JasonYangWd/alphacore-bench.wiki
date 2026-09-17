@@ -51,9 +51,13 @@ no payment required.
    into the code editor to drop it at that exact spot, or click one to insert it at your last cursor
    position — handy once you've got several parts attached and don't want to type full call signatures by
    hand.
-7. Everything runs locally in your browser — no install, no account, no data leaves your machine (custom
+7. **Save circuit** downloads the current board layout (which parts are on which edge, with their names)
+   plus your `setup()`/`loop()` code as a `.json` file. **Load circuit** reads one of those files back in,
+   rebuilding the board and replacing the code editor's contents — use this to keep a project between
+   sessions, back it up, or hand it to someone else to open on their own machine.
+8. Everything runs locally in your browser — no install, no account, no data leaves your machine (custom
    modules you build are saved to your browser's local storage so they're still there next time you visit
-   on the same device/browser).
+   on the same device/browser; saved circuit files are separate and live wherever you download them).
 
 ## Parts in the toolbox
 
