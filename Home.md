@@ -29,10 +29,13 @@ no payment required.
 ## How to use AlphaCore Bench
 
 1. Open https://jasonyangwd.github.io/alphacore-bench/ in any modern browser (desktop or mobile).
-2. Drag a part from the **Toolbox** onto one of the board's 6 edges. Each edge is a 7-pin connector: 4
-   generic GPIO pins plus a shared I2C bus. Parts can share an edge as long as their combined GPIO cost
-   fits in that edge's 4 pins — I2C parts are free and don't count against the budget. Each edge shows a
-   live "x/4 pins" readout, plus an I2C count if any I2C parts are attached.
+2. Drag a part from the **Toolbox** onto one of the board's 6 edges. Each edge is a 7-pin connector,
+   matching the real AlphaCore board: 4 GPIO pins — 3 ADC-capable (DO/DI/PWM/ADC), 1 digital-only
+   (DO/DI/PWM, no ADC) — plus a shared I2C bus. Parts can share an edge as long as their combined GPIO
+   cost fits in that edge's 4 pins *and* their combined ADC need fits in its 3 ADC-capable pins — I2C
+   parts are free and don't count against either budget. Each edge shows a live "x/4 pins" readout (with
+   an ADC count alongside it once any ADC part is attached), plus an I2C count if any I2C parts are
+   attached.
 3. Want to combine several parts into one module? Click **+ Build module** to open the editor, add parts
    until the pin bar fills up, name it, and save it back to the toolbox as a single draggable spec.
 4. Click the **×** in an edge's corner to detach everything attached to that edge. This also removes every
@@ -60,3 +63,7 @@ no payment required.
 | AlphaMotion | PIR-style motion sensor — click it to simulate someone passing by | 1 GPIO (DI) |
 | AlphaRelay | Relay (click-flash when toggled) | 1 GPIO (DO) |
 | AlphaDisplay | LCD/OLED text display | I2C bus (no GPIO pins) |
+
+Parts marked **ADC** need one of an edge's 3 ADC-capable pins — an edge can hold at most 3 such parts
+(e.g. 3× AlphaLight, or 1× AlphaJoystick + 1× AlphaDial) even if a 4th GPIO slot is still free, since that
+last pin is digital-only.
